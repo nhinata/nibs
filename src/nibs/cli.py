@@ -198,7 +198,7 @@ def deliver(answer, write):
         usage.record(*answer.record)
 
 
-def write_to_terminal(out, err):
+def write_streams(out, err):
     # Not flushed: when the reader stops early, as head does, the write fails at exit, after the record.
     sys.stdout.write(out)
     sys.stderr.write(err)
@@ -285,5 +285,5 @@ def main(argv=None):
     answer = run(args)
     if answer.record is None:
         sys.exit(answer.err.removesuffix("\n"))
-    deliver(answer, write_to_terminal)
+    deliver(answer, write_streams)
     return answer.status
