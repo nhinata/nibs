@@ -27,7 +27,7 @@ Test functions are named `test_` and the behavior they check, written as a sente
 
 ### Modules
 
-In `src/nibs/`, messages to the user (errors, guidance and what a command prints) are written only in `cli.py`. The other modules give data back and print nothing.
+In `src/nibs/`, messages to the user (errors, guidance and what a command prints) are written only in `cli.py`. The other modules give data back and do not write to stdout or stderr themselves. A module that speaks a protocol writes its messages to the stream it is given, and any text in them meant for the user comes from `cli.py`.
 
 ## Pull requests
 
