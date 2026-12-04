@@ -41,6 +41,8 @@ In `src/nibs/`, messages to the user (errors, guidance and what a command prints
   | `feat!:` / `fix!:` | a change to the output or to a command that breaks instructions written for the old one | major (minor while 0.x) |
   | `docs:`, `test:`, `refactor:`, `ci:`, `chore:` | everything else, including the Claude Code plugin in `plugin/` | none |
 
+- **The description follows [the pull request template](.github/pull_request_template.md).**
+
 - A change that breaks instructions written for the old commands also updates the skill in `plugin/skills/nibs/SKILL.md`.
 - `main` is protected: every change goes through a pull request, and the tests must pass.
 
