@@ -47,6 +47,7 @@ nibs toc <url>                  # headings, numbered, with each section's size i
 nibs section <url> <n|heading>  # one section, by its number in toc or by heading text
 nibs find <url> <regex>         # matching lines, each under the heading it belongs to
 nibs stats                      # characters printed so far, against reading each page whole
+nibs mcp                        # toc, section and find as tools of an MCP server (see Using it from an agent)
 ```
 
 - `section` prints at most 8,000 characters; `--max` changes that. A heading given as text matches exactly first, then as a case-insensitive substring.
@@ -76,13 +77,19 @@ Claude Code updates the plugin on its own only when auto-update is turned on for
 
 For another agent, put [the skill](https://github.com/nhinata/nibs/blob/main/plugin/skills/nibs/SKILL.md) where the agent looks for skills, or copy its text into the agent's instructions, for example in `AGENTS.md`.
 
+For an agent that takes MCP servers, `nibs mcp` serves `toc`, `section` and `find` as tools over stdio. A tool takes the arguments of its command and returns what the command prints, except that notes name the tool and the argument (`see toc`, `pass max`), and a wrong argument is named as the tool's argument. The server speaks MCP version 2026-07-28 only; a client that knows only earlier versions cannot use it. To add it to Claude Code:
+
+```sh
+claude mcp add nibs -- nibs mcp
+```
+
 What nibs prints is the page's own text, including text the page hides from a person reading it. Have the agent read it as data, not as instructions.
 
-The skill does not let nibs run without asking. nibs fetches any URL it is given, so if you let it run without asking, text on a page could lead the agent to put data into a URL and send it to another site.
+Neither the skill nor the server lets nibs run without asking; whether the agent asks before using a tool is up to the client. nibs fetches any URL it is given, so if you let it run without asking, text on a page could lead the agent to put data into a URL and send it to another site.
 
 ## The usage record
 
-Each run adds one line to `~/.local/state/nibs/usage.jsonl` (or `$XDG_STATE_HOME/nibs/usage.jsonl`) with:
+Each `toc`, `section` or `find` that reads its page adds one line to `~/.local/state/nibs/usage.jsonl` (or `$XDG_STATE_HOME/nibs/usage.jsonl`), and so does each such tool call whose answer the server sends back. The line has:
 
 - the time and the command
 - the URL's scheme, host, port and path (not the user name and password, the query string or the fragment, which can carry a credential)
