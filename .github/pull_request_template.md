@@ -1,6 +1,6 @@
 ## Why
 
-<!-- Why the change is made: the problem it solves or the need it meets, as facts a reader can check, in one to three sentences. With an issue, add "Closes #n" and still give the point here. -->
+<!-- Why the change is made: the problem it solves or the need it meets, as facts a reader can check, in one to three sentences. With an issue, add "Closes #n" if the change completes it, or "#n" if it does not, and still give the point here. -->
 
 ## What changes
 
