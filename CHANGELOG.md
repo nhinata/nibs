@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/nhinata/nibs/compare/v0.4.0...v0.4.1) (2026-12-19)
+
+
+### Documentation
+
+* add a pull request template ([#45](https://github.com/nhinata/nibs/issues/45)) ([b82fcbe](https://github.com/nhinata/nibs/commit/b82fcbecf109359a9a35d257530d29fb5c58ebab))
+
 ## [0.4.0](https://github.com/nhinata/nibs/compare/v0.3.4...v0.4.0) (2026-12-04)
 
 
