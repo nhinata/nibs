@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/nhinata/nibs/compare/v0.3.4...v0.4.0) (2026-12-04)
+
+
+### Features
+
+* serve toc, section and find as MCP tools with nibs mcp ([#43](https://github.com/nhinata/nibs/issues/43)) ([f73e897](https://github.com/nhinata/nibs/commit/f73e89761752d06ad0b6fff08f5aa330f8851588))
+
 ## [0.3.4](https://github.com/nhinata/nibs/compare/v0.3.3...v0.3.4) (2026-11-23)
 
 
